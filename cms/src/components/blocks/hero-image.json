@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_blocks_hero_images",
+  "info": {
+    "displayName": "HeroImage"
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "component",
+      "component": "elements.image",
+      "repeatable": false,
+      "required": true
+    },
+    "heading": {
+      "type": "component",
+      "component": "elements.heading",
+      "repeatable": false
+    },
+    "button": {
+      "type": "component",
+      "component": "elements.button",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}

@@ -1,0 +1,43 @@
+{
+  "collectionName": "components_elements_headings",
+  "info": {
+    "displayName": "Heading"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "level": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+      ]
+    },
+    "alignment": {
+      "type": "enumeration",
+      "enum": [
+        "left",
+        "center",
+        "right"
+      ]
+    },
+    "size": {
+      "type": "enumeration",
+      "enum": [
+        "small",
+        "medium",
+        "large"
+      ]
+    }
+  },
+  "config": {}
+}

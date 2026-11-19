@@ -1,0 +1,53 @@
+{
+  "collectionName": "components_contact_contact_forms",
+  "info": {
+    "displayName": "ContactForm"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "nameLabel": {
+      "type": "string",
+      "required": true
+    },
+    "subjectLabel": {
+      "type": "string",
+      "required": true
+    },
+    "emailLabel": {
+      "type": "string",
+      "required": true
+    },
+    "messageLabel": {
+      "type": "string",
+      "required": true
+    },
+    "messagePlaceholder": {
+      "type": "string",
+      "required": false
+    },
+    "submitButtonLabel": {
+      "type": "string",
+      "required": true
+    },
+    "successMessage": {
+      "type": "string",
+      "required": true
+    },
+    "requiredFieldMessage": {
+      "type": "string"
+    },
+    "invalidEmailMessage": {
+      "type": "string"
+    },
+    "errorMessage": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_blocks_text_sections",
+  "info": {
+    "displayName": "TextSection"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "component",
+      "component": "elements.heading",
+      "repeatable": false
+    },
+    "content": {
+      "type": "blocks",
+      "required": true
+    },
+    "alignment": {
+      "type": "enumeration",
+      "enum": [
+        "left",
+        "center",
+        "right",
+        "justify"
+      ]
+    }
+  },
+  "config": {}
+}

@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_about_about_contents",
+  "info": {
+    "displayName": "AboutContent"
+  },
+  "options": {},
+  "attributes": {
+    "mainText": {
+      "type": "component",
+      "component": "blocks.text-section",
+      "repeatable": true,
+      "required": true
+    },
+    "list": {
+      "type": "component",
+      "component": "blocks.list",
+      "repeatable": true
+    },
+    "sidebar": {
+      "type": "component",
+      "component": "blocks.text-section",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

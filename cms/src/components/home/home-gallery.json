@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_home_home_galleries",
+  "info": {
+    "displayName": "HomeGallery"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "component",
+      "component": "elements.heading",
+      "repeatable": false
+    },
+    "images": {
+      "type": "component",
+      "component": "elements.image",
+      "repeatable": true,
+      "required": true
+    },
+    "button": {
+      "type": "component",
+      "component": "elements.button",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}

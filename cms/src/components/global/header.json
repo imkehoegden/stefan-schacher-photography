@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_global_headers",
+  "info": {
+    "displayName": "Header"
+  },
+  "options": {},
+  "attributes": {
+    "mainNavigation": {
+      "type": "component",
+      "component": "elements.button",
+      "repeatable": true,
+      "required": true
+    },
+    "showThemeToggle": {
+      "type": "boolean",
+      "default": true
+    },
+    "showLanguageSwitcher": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "config": {}
+}

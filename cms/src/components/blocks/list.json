@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_blocks_lists",
+  "info": {
+    "displayName": "List"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "component",
+      "component": "elements.heading",
+      "repeatable": false
+    },
+    "items": {
+      "type": "component",
+      "component": "elements.list-item",
+      "repeatable": true,
+      "required": true
+    }
+  },
+  "config": {}
+}

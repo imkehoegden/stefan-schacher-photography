@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_home_hero_sliders",
+  "info": {
+    "displayName": "HeroSlider"
+  },
+  "options": {},
+  "attributes": {
+    "slides": {
+      "type": "component",
+      "component": "home.slides",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

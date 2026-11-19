@@ -1,0 +1,44 @@
+{
+  "collectionName": "components_projects_project_galleries",
+  "info": {
+    "displayName": "ProjectGallery"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "component",
+      "component": "elements.heading",
+      "repeatable": false
+    },
+    "images": {
+      "type": "component",
+      "component": "elements.image",
+      "repeatable": true,
+      "required": true
+    },
+    "layout": {
+      "type": "enumeration",
+      "enum": [
+        "grid",
+        "masonry"
+      ]
+    },
+    "columns": {
+      "type": "enumeration",
+      "enum": [
+        "columns-2",
+        "columns-3",
+        "columns-4"
+      ]
+    },
+    "gap": {
+      "type": "enumeration",
+      "enum": [
+        "small",
+        "medium",
+        "large"
+      ]
+    }
+  },
+  "config": {}
+}

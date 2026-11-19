@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_projects_project_cards",
+  "info": {
+    "displayName": "ProjectCard"
+  },
+  "options": {},
+  "attributes": {
+    "project": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::project.project",
+      "required": true
+    },
+    "showCategory": {
+      "type": "boolean",
+      "default": false
+    },
+    "showDate": {
+      "type": "boolean",
+      "default": false
+    },
+    "showSubtitle": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "config": {}
+}

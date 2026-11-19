@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_elements_social_links",
+  "info": {
+    "displayName": "SocialLink"
+  },
+  "options": {},
+  "attributes": {
+    "platform": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "instagram",
+        "facebook",
+        "linkedin"
+      ]
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    },
+    "ariaLabel": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}
