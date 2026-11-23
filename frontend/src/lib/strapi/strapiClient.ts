@@ -3,9 +3,14 @@ const STRAPI_URL = process.env.STRAPI_URL;
 type StrapiAPIParams = {
   locale: string;
   route: string;
+  populate?: string | string[];
 };
 
-export const fetchStrapiAPI = async ({ locale, route }: StrapiAPIParams) => {
+export const fetchStrapiAPI = async ({
+  locale,
+  route,
+  populate,
+}: StrapiAPIParams) => {
   if (!STRAPI_URL) {
     throw new Error("Strapi URL is not defined.");
   }
@@ -16,13 +21,30 @@ export const fetchStrapiAPI = async ({ locale, route }: StrapiAPIParams) => {
 
   //   const res = await fetch(`${STRAPI_URL}/api/${route}?locale=${locale}`);
 
+  if (typeof populate === "string") {
+    url.searchParams.set("populate", populate);
+  } else if (Array.isArray(populate)) {
+    populate.forEach((field, index) => {
+      url.searchParams.set(`populate[${index}]`, field);
+    });
+  }
+
   const res = await fetch(url);
 
   if (!res.ok) {
-    throw new Error("The Strapi API is not reachable.");
+    const error = await res.text();
+
+    console.error("Strapi API Error:", {
+      status: res.status,
+      statusText: res.statusText,
+      url: url.toString(),
+      error,
+    });
+
+    throw new Error(`Strapi API Error: ${res.status}`);
   }
 
-  const data = await res.json();
+  // const data = await res.json();
 
-  return data;
+  return res;
 };

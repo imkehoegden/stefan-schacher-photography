@@ -2,6 +2,7 @@ import HeroSlider from "@/components/home/HeroSlider";
 import HomeGallery from "@/components/home/HomeGallery";
 import Button from "@/components/elements/Button";
 import { getHome } from "@/lib/strapi/strapiQueries";
+import { notFound } from "next/navigation";
 
 type HomeProps = {
   params: Promise<{ locale: string }>;
@@ -9,17 +10,20 @@ type HomeProps = {
 
 export default async function Home({ params }: HomeProps) {
   const { locale } = await params;
+  if (locale !== "de" && locale !== "en") {
+    notFound();
+  }
 
   const homepage = await getHome(locale);
 
   return (
-    <>
-      {/* <HeroSlider /> */}
+    <div>
+      <HeroSlider />
       {/* <HeroSlider slides={homepage.heroSlides} /> */}
-      {/* <HomeGallery /> */}
+      <HomeGallery />
       <Button href={`/${locale}/work`}>
         {locale === "de" ? "PORTFOLIO" : "WORK"}
       </Button>
-    </>
+    </div>
   );
 }
