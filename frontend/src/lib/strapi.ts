@@ -12,7 +12,7 @@ export const fetchStrapiAPI = async ({ locale, route }: StrapiAPIParams) => {
 
   const url = new URL(`/api/${route}`, STRAPI_URL); // new URL(path, baseURL)
 
-  url.searchParams.set("locale", locale);
+  url.searchParams.set("locale", locale); // Use .searchParams to access the query parameters of the URL. // .set(name, value) sets the query param.
 
   //   const res = await fetch(`${STRAPI_URL}/api/${route}?locale=${locale}`);
 
