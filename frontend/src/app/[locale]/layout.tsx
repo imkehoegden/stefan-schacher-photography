@@ -36,7 +36,11 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col font-sans">
         <ThemeProvider>
           <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16 lg:mt-20">
-            <Header locale={locale} data={global.header} />
+            <Header
+              locale={locale}
+              data={global.header}
+              siteName={global.siteName}
+            />
             <main className="min-h-[75vh] max-w-[1540px] mx-auto py-10 space-y-8">
               {children}
             </main>
