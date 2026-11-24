@@ -9,7 +9,7 @@ body {
   --bg: #ffffff;
   --text: #000000;
   --nav: #6b7280;
-  --hover: #ef4444;
+  --hover: #ef4444; /* Hier anstelle des Rots ein Royalblau verwenden? */
   --logo: #000000;
   --copyright: #6b7280;
 }
@@ -18,7 +18,7 @@ body {
   --bg: #000000;
   --text: #ffffff;
   --nav: #ffffff;
-  --hover: #ef4444;
+  --hover: #ef4444; /* Hier anstelle des Rots ein Royalblau verwenden? */
   --logo: #ffffff;
   --copyright: #ffffff;
 }

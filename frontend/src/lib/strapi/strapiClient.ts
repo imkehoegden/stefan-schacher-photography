@@ -32,19 +32,19 @@ export const fetchStrapiAPI = async ({
   const res = await fetch(url);
 
   if (!res.ok) {
-    const error = await res.text();
+    // const error = await res.text();
 
-    console.error("Strapi API Error:", {
-      status: res.status,
-      statusText: res.statusText,
-      url: url.toString(),
-      error,
-    });
+    // console.error("Strapi API Error:", {
+    //   status: res.status,
+    //   statusText: res.statusText,
+    //   url: url.toString(),
+    //   error,
+    // });
 
     throw new Error(`Strapi API Error: ${res.status}`);
   }
 
-  // const data = await res.json();
+  const data = await res.json();
 
-  return res;
+  return data;
 };

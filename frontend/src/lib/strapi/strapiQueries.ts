@@ -1,12 +1,12 @@
 import { fetchStrapiAPI } from "./strapiClient";
 
-export const getHome = (locale: string) => {
-  const homepage = fetchStrapiAPI({ locale, route: "home" }); // Do not await, because not doing anything with the result here yet. We are simply passing on the promise. Therefore, only use await in the pages or components.
+export const getHome = async (locale: string) => {
+  const homepage = await fetchStrapiAPI({ locale, route: "home" });
   return homepage;
 };
 
-export const getGlobal = (locale: string) => {
-  const global = fetchStrapiAPI({
+export const getGlobal = async (locale: string) => {
+  const global = await fetchStrapiAPI({
     locale,
     route: "global",
     populate: [
@@ -18,5 +18,6 @@ export const getGlobal = (locale: string) => {
       "footer.socialLinks",
     ],
   });
-  return global;
+
+  return global.data;
 };
