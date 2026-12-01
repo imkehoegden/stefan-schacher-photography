@@ -6,13 +6,10 @@ import { useState } from "react";
 
 import Link from "next/link";
 
-import type { Locale } from "@/types/locale";
+import MainNavigation from "@/components/layout/MainNavigation";
 
-type NavigationLink = {
-  label: string;
-  url: string;
-  openInNewTab: boolean;
-};
+import type { Locale } from "@/types/locale";
+import type { NavigationLink } from "@/types/navigation";
 
 type HeaderProps = {
   locale: Locale;
@@ -41,19 +38,7 @@ export default function Header({ locale, siteName, data }: HeaderProps) {
         <div className="text-2xl" style={{ color: "var(--logo)" }}>
           <Link href={`/${locale}`}>{siteName}</Link>
         </div>
-        <ul>
-          {data.mainNavigation.map((link) => (
-            <li key={link.url}>
-              <Link
-                href={`/${locale}${link.url}`}
-                target={link.openInNewTab ? "_blank" : undefined}
-                rel={link.openInNewTab ? "noopener noreferrer" : undefined}
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <MainNavigation locale={locale} data={data} />
       </nav>
     </header>
   );
