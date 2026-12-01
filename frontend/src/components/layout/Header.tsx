@@ -9,16 +9,12 @@ import Link from "next/link";
 import MainNavigation from "@/components/layout/MainNavigation";
 
 import type { Locale } from "@/types/locale";
-import type { NavigationLink } from "@/types/navigation";
+import type { HeaderData } from "@/types/navigation";
 
 type HeaderProps = {
   locale: Locale;
   siteName: string;
-  data: {
-    mainNavigation: NavigationLink[];
-    showThemeToggle: boolean;
-    showLanguageSwitcher: boolean;
-  };
+  data: HeaderData;
 };
 
 export default function Header({ locale, siteName, data }: HeaderProps) {

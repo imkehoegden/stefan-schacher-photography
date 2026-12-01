@@ -4,13 +4,11 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 
 import type { Locale } from "@/types/locale";
-import type { NavigationLink } from "@/types/navigation";
+import type { HeaderData } from "@/types/navigation";
 
 type MainNavProps = {
   locale: Locale;
-  data: {
-    mainNavigation: NavigationLink[];
-  };
+  data: HeaderData;
 };
 
 export default function MainNavigation({ locale, data }: MainNavProps) {

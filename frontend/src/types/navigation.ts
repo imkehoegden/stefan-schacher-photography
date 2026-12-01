@@ -3,3 +3,9 @@ export type NavigationLink = {
   url: string;
   openInNewTab: boolean;
 };
+
+export type HeaderData = {
+  mainNavigation: NavigationLink[];
+  showThemeToggle: boolean;
+  showLanguageSwitcher: boolean;
+};
