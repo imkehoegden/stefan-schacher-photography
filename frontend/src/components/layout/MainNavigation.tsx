@@ -3,6 +3,11 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 
+import {
+  getNavigationLink,
+  isNavigationLinkActive,
+} from "@/lib/strapi/navigation";
+
 import type { Locale } from "@/types/locale";
 import type { HeaderData } from "@/types/navigation";
 
@@ -17,11 +22,8 @@ export default function MainNavigation({ locale, data }: MainNavProps) {
   return (
     <ul className="hidden md:flex justify-center items-center gap-6">
       {data.mainNavigation.map((link) => {
-        const isExternal = link.url.startsWith("http");
-        const href = isExternal ? link.url : `/${locale}${link.url}`;
-        const isActive =
-          pathname === href ||
-          (link.url !== "/" && pathname.startsWith(`${href}/`));
+        const href = getNavigationLink(link.url, locale);
+        const isActive = isNavigationLinkActive(link.url, pathname, href);
 
         return (
           <li key={link.url}>

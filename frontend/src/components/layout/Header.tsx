@@ -7,6 +7,7 @@ import { useState } from "react";
 import Link from "next/link";
 
 import MainNavigation from "@/components/layout/MainNavigation";
+import MobileNavigation from "@/components/layout/MobileNavigation";
 
 import type { Locale } from "@/types/locale";
 import type { HeaderData } from "@/types/navigation";
@@ -34,7 +35,19 @@ export default function Header({ locale, siteName, data }: HeaderProps) {
         <div className="text-2xl" style={{ color: "var(--logo)" }}>
           <Link href={`/${locale}`}>{siteName}</Link>
         </div>
-        <MainNavigation locale={locale} data={data} />
+        {openMenu ? (
+          <MobileNavigation
+            locale={locale}
+            data={data}
+            theme={theme}
+            themeDeEn={themeDeEn}
+            // onClose={onClose}
+            // onToggleTheme={onToggleTheme}
+            // onToggleLanguage={onToggleLanguage}
+          />
+        ) : (
+          <MainNavigation locale={locale} data={data} />
+        )}
       </nav>
     </header>
   );

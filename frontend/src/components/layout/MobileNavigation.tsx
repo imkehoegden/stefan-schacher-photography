@@ -1,6 +1,12 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import Link from "next/link";
+
+import {
+  getNavigationLink,
+  isNavigationLinkActive,
+} from "@/lib/strapi/navigation";
 
 import type { Locale } from "@/types/locale";
 import type { HeaderData } from "@/types/navigation";
@@ -15,9 +21,9 @@ type MobileNavigationProps = {
     light: { de: string; en: string };
     dark: { de: string; en: string };
   };
-  onClose: () => void;
-  onToggleTheme: () => void;
-  onToggleLanguage: () => void;
+  // onClose: () => void;
+  // onToggleTheme: () => void;
+  // onToggleLanguage: () => void;
 };
 
 export default function MobileNavigation({
@@ -25,36 +31,40 @@ export default function MobileNavigation({
   data,
   theme,
   themeDeEn,
-  onClose,
-  onToggleTheme,
-  onToggleLanguage,
+  // onClose,
+  // onToggleTheme,
+  // onToggleLanguage,
 }: MobileNavigationProps) {
+  const pathname = usePathname();
+
   return (
-    <nav
-      id="mobile-navigation"
-      className="md:hidden flex flex-col items-center gap-6 pb-6"
-    >
-      {data.mainNavigation.map((link) => {
-        const isExternal = /^https?:\/\//.test(link.url);
+    <nav className="md:hidden flex flex-col items-center gap-6 pb-6">
+      <ul className="flex flex-col items-center gap-6">
+        {data.mainNavigation.map((link) => {
+          const href = getNavigationLink(link.url, locale);
+          const isActive = isNavigationLinkActive(link.url, pathname, href);
 
-        const href = isExternal ? link.url : `/${locale}${link.url}`;
-
-        return (
-          <Link
-            key={link.url}
-            href={href}
-            target={link.openInNewTab ? "_blank" : undefined}
-            rel={link.openInNewTab ? "noopener noreferrer" : undefined}
-            className="nav-link font-light tracking-widest"
-            onClick={onClose}
-          >
-            {link.label}
-          </Link>
-        );
-      })}
+          return (
+            <li key={link.url}>
+              <Link
+                href={href}
+                target={link.openInNewTab ? "_blank" : undefined}
+                rel={link.openInNewTab ? "noopener noreferrer" : undefined}
+                aria-current={isActive ? "page" : undefined}
+                className={`nav-link font-light tracking-widest transition-colors ${
+                  isActive ? "active-link" : ""
+                }`}
+                // onClick={onClose}
+              >
+                {link.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
 
       <div className="flex flex-col gap-4 mt-4">
-        {data.showLanguageSwitcher && (
+        {/* {data.showLanguageSwitcher && (
           <button
             onClick={onToggleLanguage}
             className="nav-link font-light tracking-widest"
@@ -70,7 +80,7 @@ export default function MobileNavigation({
           >
             {themeDeEn[theme][locale]}
           </button>
-        )}
+        )} */}
       </div>
     </nav>
   );
