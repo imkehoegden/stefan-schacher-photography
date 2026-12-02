@@ -29,6 +29,9 @@ export default function DesktopNavigation({ locale, data }: DesktopNavProps) {
           const href = getNavigationLink(link.url, locale);
           const isActive = isNavigationLinkActive(link.url, pathname, href);
 
+          console.log("Strapi URL:", link.url);
+          console.log("Generated href:", href);
+
           return (
             <li key={link.url}>
               <Link

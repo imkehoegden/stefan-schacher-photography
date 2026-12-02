@@ -3,7 +3,15 @@ import type { Locale } from "@/types/locale";
 export function getNavigationLink(url: string, locale: Locale) {
   const isExternal = url.startsWith("http");
 
-  return isExternal ? url : `/${locale}${url}`;
+  if (isExternal) {
+    return url;
+  }
+
+  if (url.startsWith(`/${locale}/`) || url === `/${locale}`) {
+    return url;
+  }
+
+  return `/${locale}${url.startsWith("/") ? url : `/${url}`}`;
 }
 
 export function isNavigationLinkActive(
