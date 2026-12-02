@@ -8,6 +8,8 @@ import {
   isNavigationLinkActive,
 } from "@/lib/strapi/navigation";
 
+import ThemeToggle from "@/components/layout/ThemeToggle";
+
 import type { Locale } from "@/types/locale";
 import type { HeaderData } from "@/types/navigation";
 
@@ -16,11 +18,6 @@ type Theme = "light" | "dark";
 type MobileNavigationProps = {
   locale: Locale;
   data: HeaderData;
-  theme: Theme;
-  themeDeEn: {
-    light: { de: string; en: string };
-    dark: { de: string; en: string };
-  };
   // onClose: () => void;
   // onToggleTheme: () => void;
   // onToggleLanguage: () => void;
@@ -29,8 +26,6 @@ type MobileNavigationProps = {
 export default function MobileNavigation({
   locale,
   data,
-  theme,
-  themeDeEn,
   // onClose,
   // onToggleTheme,
   // onToggleLanguage,
@@ -65,22 +60,10 @@ export default function MobileNavigation({
 
       <div className="flex flex-col gap-4 mt-4">
         {/* {data.showLanguageSwitcher && (
-          <button
-            onClick={onToggleLanguage}
-            className="nav-link font-light tracking-widest"
-          >
-            {locale === "de" ? "EN" : "DE"}
-          </button>
-        )}
-
-        {data.showThemeToggle && (
-          <button
-            onClick={onToggleTheme}
-            className="nav-link font-light tracking-widest"
-          >
-            {themeDeEn[theme][locale]}
-          </button>
+          <LanguageSwitcher locale={locale}/>
         )} */}
+
+        {data.showThemeToggle && <ThemeToggle locale={locale} />}
       </div>
     </nav>
   );

@@ -39,10 +39,7 @@ export default function Header({ locale, siteName, data }: HeaderProps) {
           <MobileNavigation
             locale={locale}
             data={data}
-            theme={theme}
-            themeDeEn={themeDeEn}
             // onClose={onClose}
-            // onToggleTheme={onToggleTheme}
             // onToggleLanguage={onToggleLanguage}
           />
         ) : (
