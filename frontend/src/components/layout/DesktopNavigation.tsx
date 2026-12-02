@@ -14,17 +14,17 @@ import ThemeToggle from "@/components/layout/ThemeToggle";
 import type { Locale } from "@/types/locale";
 import type { HeaderData } from "@/types/navigation";
 
-type MainNavProps = {
+type DesktopNavProps = {
   locale: Locale;
   data: HeaderData;
 };
 
-export default function MainNavigation({ locale, data }: MainNavProps) {
+export default function DesktopNavigation({ locale, data }: DesktopNavProps) {
   const pathname = usePathname();
 
   return (
-    <>
-      <ul className="hidden md:flex justify-center items-center gap-6">
+    <nav className="hidden md:flex justify-center items-center gap-12">
+      <ul className="flex justify-center items-center gap-6">
         {data.mainNavigation.map((link) => {
           const href = getNavigationLink(link.url, locale);
           const isActive = isNavigationLinkActive(link.url, pathname, href);
@@ -40,16 +40,16 @@ export default function MainNavigation({ locale, data }: MainNavProps) {
                   isActive ? "active-link" : ""
                 }`}
               >
-                {link.label}
+                {link.label.toUpperCase()}
               </Link>
             </li>
           );
         })}
       </ul>
-      <div className="flex flex-col gap-4 mt-4">
+      <div className="flex justify-center items-center gap-4">
         {data.showLanguageSwitcher && <LanguageSwitcher locale={locale} />}
         {data.showThemeToggle && <ThemeToggle locale={locale} />}
       </div>
-    </>
+    </nav>
   );
 }

@@ -28,7 +28,7 @@ export default function MobileNavigation({
   const pathname = usePathname();
 
   return (
-    <nav className="md:hidden flex flex-col items-center gap-6 pb-6">
+    <nav className="fixed inset-0 z-40 md:hidden flex flex-col items-center justify-center gap-8 bg-[var(--bg)] pb-6">
       <ul className="flex flex-col items-center gap-6">
         {data.mainNavigation.map((link) => {
           const href = getNavigationLink(link.url, locale);
@@ -46,7 +46,7 @@ export default function MobileNavigation({
                 }`}
                 onClick={onClose}
               >
-                {link.label}
+                {link.label.toUpperCase()}
               </Link>
             </li>
           );
@@ -54,9 +54,12 @@ export default function MobileNavigation({
       </ul>
 
       <div className="flex flex-col gap-4 mt-4">
-        {data.showLanguageSwitcher && <LanguageSwitcher locale={locale} />}
-
-        {data.showThemeToggle && <ThemeToggle locale={locale} />}
+        {data.showLanguageSwitcher && (
+          <LanguageSwitcher locale={locale} onClose={onClose} />
+        )}
+        {data.showThemeToggle && (
+          <ThemeToggle locale={locale} onClose={onClose} />
+        )}
       </div>
     </nav>
   );

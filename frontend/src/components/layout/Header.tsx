@@ -1,12 +1,9 @@
 "use client";
 
-import { useTheme } from "@/contexts/ThemeContext";
-import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-
 import Link from "next/link";
 
-import MainNavigation from "@/components/layout/MainNavigation";
+import DesktopNavigation from "@/components/layout/DesktopNavigation";
 import MobileNavigation from "@/components/layout/MobileNavigation";
 
 import type { Locale } from "@/types/locale";
@@ -20,30 +17,45 @@ type HeaderProps = {
 
 export default function Header({ locale, siteName, data }: HeaderProps) {
   const [openMenu, setOpenMenu] = useState(false);
-  const pathname = usePathname();
-  const router = useRouter();
-
-  const themeDeEn = {
-    light: { de: "DUNKEL", en: "DARK" },
-    dark: { de: "HELL", en: "LIGHT" },
-  };
 
   return (
-    <header>
-      <nav className="flex items-center justify-between px-8 pb-8 gap-8 tracking-widest font-light sticky top-0">
-        <div className="text-2xl" style={{ color: "var(--logo)" }}>
-          <Link href={`/${locale}`}>{siteName}</Link>
+    <header className="sticky top-0 z-50">
+      <div className="flex items-center justify-between px-8 pb-8 gap-12 tracking-widest font-light">
+        <div
+          className="text-2xl tracking-widest font-light relative z-50"
+          style={{ color: "var(--logo)" }}
+        >
+          <Link href={`/${locale}`}>{siteName.toUpperCase()}</Link>
         </div>
-        {openMenu ? (
-          <MobileNavigation
-            locale={locale}
-            data={data}
-            onClose={() => setOpenMenu(false)}
-          />
-        ) : (
-          <MainNavigation locale={locale} data={data} />
-        )}
-      </nav>
+
+        <DesktopNavigation locale={locale} data={data} />
+
+        <button
+          type="button"
+          className="relative z-50 md:hidden"
+          aria-expanded={openMenu}
+          aria-label={
+            openMenu
+              ? locale === "de"
+                ? "Menü schließen"
+                : "Close menu"
+              : locale === "de"
+                ? "Menü öffnen"
+                : "Open menu"
+          }
+          onClick={() => setOpenMenu((prev) => !prev)}
+        >
+          {openMenu ? "✕" : "☰"}
+        </button>
+      </div>
+
+      {openMenu && (
+        <MobileNavigation
+          locale={locale}
+          data={data}
+          onClose={() => setOpenMenu(false)}
+        />
+      )}
     </header>
   );
 }

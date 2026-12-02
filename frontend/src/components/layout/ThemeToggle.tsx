@@ -5,6 +5,7 @@ import type { Locale } from "@/types/locale";
 
 type ThemeToggleProps = {
   locale: Locale;
+  onClose?: () => void;
 };
 
 const label = {
@@ -12,13 +13,16 @@ const label = {
   dark: { de: "HELL", en: "LIGHT" },
 };
 
-export default function ThemeToggle({ locale }: ThemeToggleProps) {
+export default function ThemeToggle({ locale, onClose }: ThemeToggleProps) {
   const { theme, toggleTheme } = useTheme();
 
   return (
     <button
       type="button"
-      onClick={toggleTheme}
+      onClick={() => {
+        toggleTheme();
+        onClose?.();
+      }}
       aria-label={
         locale === "de" ? "Farbschema wechseln" : "Toggle color theme"
       }
