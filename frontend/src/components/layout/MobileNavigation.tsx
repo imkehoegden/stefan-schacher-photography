@@ -17,13 +17,13 @@ import type { HeaderData } from "@/types/navigation";
 type MobileNavigationProps = {
   locale: Locale;
   data: HeaderData;
-  // onClose: () => void;
+  onClose: () => void;
 };
 
 export default function MobileNavigation({
   locale,
   data,
-  // onClose,
+  onClose,
 }: MobileNavigationProps) {
   const pathname = usePathname();
 
@@ -44,7 +44,7 @@ export default function MobileNavigation({
                 className={`nav-link font-light tracking-widest transition-colors ${
                   isActive ? "active-link" : ""
                 }`}
-                // onClick={onClose}
+                onClick={onClose}
               >
                 {link.label}
               </Link>

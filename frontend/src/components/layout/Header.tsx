@@ -20,7 +20,6 @@ type HeaderProps = {
 
 export default function Header({ locale, siteName, data }: HeaderProps) {
   const [openMenu, setOpenMenu] = useState(false);
-  const { theme, toggleTheme } = useTheme();
   const pathname = usePathname();
   const router = useRouter();
 
@@ -39,8 +38,7 @@ export default function Header({ locale, siteName, data }: HeaderProps) {
           <MobileNavigation
             locale={locale}
             data={data}
-            // onClose={onClose}
-            // onToggleLanguage={onToggleLanguage}
+            onClose={() => setOpenMenu(false)}
           />
         ) : (
           <MainNavigation locale={locale} data={data} />
