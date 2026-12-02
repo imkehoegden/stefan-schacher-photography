@@ -29,7 +29,7 @@ export default function MobileNavigation({
 
   return (
     <nav className="fixed inset-0 z-40 md:hidden flex flex-col items-center justify-center gap-8 bg-[var(--bg)] pb-6">
-      <ul className="flex flex-col items-center gap-6">
+      <ul className="flex flex-col items-center gap-6 menu-animation">
         {data.mainNavigation.map((link) => {
           const href = getNavigationLink(link.url, locale);
           const isActive = isNavigationLinkActive(link.url, pathname, href);
@@ -53,7 +53,7 @@ export default function MobileNavigation({
         })}
       </ul>
 
-      <div className="flex flex-col gap-4 mt-4">
+      <div className="flex flex-col gap-4 mt-4 menu-animation">
         {data.showLanguageSwitcher && (
           <LanguageSwitcher locale={locale} onClose={onClose} />
         )}
