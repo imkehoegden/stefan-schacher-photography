@@ -8,27 +8,22 @@ import {
   isNavigationLinkActive,
 } from "@/lib/strapi/navigation";
 
+import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 import ThemeToggle from "@/components/layout/ThemeToggle";
 
 import type { Locale } from "@/types/locale";
 import type { HeaderData } from "@/types/navigation";
 
-type Theme = "light" | "dark";
-
 type MobileNavigationProps = {
   locale: Locale;
   data: HeaderData;
   // onClose: () => void;
-  // onToggleTheme: () => void;
-  // onToggleLanguage: () => void;
 };
 
 export default function MobileNavigation({
   locale,
   data,
   // onClose,
-  // onToggleTheme,
-  // onToggleLanguage,
 }: MobileNavigationProps) {
   const pathname = usePathname();
 
@@ -59,9 +54,7 @@ export default function MobileNavigation({
       </ul>
 
       <div className="flex flex-col gap-4 mt-4">
-        {/* {data.showLanguageSwitcher && (
-          <LanguageSwitcher locale={locale}/>
-        )} */}
+        {data.showLanguageSwitcher && <LanguageSwitcher locale={locale} />}
 
         {data.showThemeToggle && <ThemeToggle locale={locale} />}
       </div>

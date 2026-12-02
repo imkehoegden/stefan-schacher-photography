@@ -8,6 +8,7 @@ import {
   isNavigationLinkActive,
 } from "@/lib/strapi/navigation";
 
+import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 import ThemeToggle from "@/components/layout/ThemeToggle";
 
 import type { Locale } from "@/types/locale";
@@ -46,9 +47,7 @@ export default function MainNavigation({ locale, data }: MainNavProps) {
         })}
       </ul>
       <div className="flex flex-col gap-4 mt-4">
-        {/* {data.showLanguageSwitcher && (
-          <LanguageSwitcher locale={locale}/>
-        )} */}
+        {data.showLanguageSwitcher && <LanguageSwitcher locale={locale} />}
         {data.showThemeToggle && <ThemeToggle locale={locale} />}
       </div>
     </>
