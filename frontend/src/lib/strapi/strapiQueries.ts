@@ -1,8 +1,22 @@
 import { fetchStrapiAPI } from "./strapiClient";
 
 export const getHome = async (locale: string) => {
-  const homepage = await fetchStrapiAPI({ locale, route: "home" });
-  return homepage;
+  const homepage = await fetchStrapiAPI({
+    locale,
+    route: "home",
+    populate: [
+      "heroSlider",
+      "heroSlider.slides",
+      "heroSlider.slides.image",
+      "heroSlider.slides.image.image",
+      "heroSlider.slides.heading",
+      "heroSlider.slides.button",
+    ],
+  });
+
+  console.log(JSON.stringify(homepage, null, 2));
+
+  return homepage.data;
 };
 
 export const getGlobal = async (locale: string) => {

@@ -30,7 +30,7 @@ export default function LanguageSwitcher({
     <button
       type="button"
       aria-label={locale === "de" ? "Sprache wechseln" : "Toggle language"}
-      onClick={() => changeLanguage}
+      onClick={changeLanguage}
       className="nav-link font-light tracking-widest"
     >
       {label[locale]}
