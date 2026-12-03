@@ -14,7 +14,7 @@ export const getHome = async (locale: string) => {
     ],
   });
 
-  console.log(JSON.stringify(homepage, null, 2));
+  // console.log(JSON.stringify(homepage, null, 2));
 
   return homepage.data;
 };

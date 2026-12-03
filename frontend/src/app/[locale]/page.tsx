@@ -19,13 +19,13 @@ export default async function Home({ params }: HomeProps) {
   // console.log(homepage);
 
   return (
-    <div>
-      <HeroSlider slides={homepage.heroSlider.slides} />
+    <>
+      <HeroSlider locale={locale} slides={homepage.heroSlider.slides} />
 
       <HomeGallery />
       <Button href={`/${locale}/work`}>
         {locale === "de" ? "PORTFOLIO" : "WORK"}
       </Button>
-    </div>
+    </>
   );
 }

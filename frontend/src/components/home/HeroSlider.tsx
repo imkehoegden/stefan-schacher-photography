@@ -18,6 +18,15 @@ type HeroSliderProps = {
 export default function HeroSlider({ locale, slides }: HeroSliderProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  useEffect(() => {
+    if (slides.length <= 1) return;
+
+    const intervalId = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % slides.length);
+    }, 7000);
+    return () => clearInterval(intervalId);
+  }, [slides.length]);
+
   const showPrevPic = () => {
     setCurrentIndex((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
   };

@@ -42,6 +42,7 @@ export default async function RootLayout({
               siteName={global.siteName}
             />
             <main className="min-h-[75vh] max-w-[1540px] mx-auto py-10 space-y-8">
+              {/* max-w-[1540px] */}
               {children}
             </main>
             <Footer />
