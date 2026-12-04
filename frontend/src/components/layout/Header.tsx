@@ -5,6 +5,8 @@ import Link from "next/link";
 
 import DesktopNavigation from "@/components/layout/DesktopNavigation";
 import MobileNavigation from "@/components/layout/MobileNavigation";
+import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
+import ThemeToggle from "@/components/layout/ThemeToggle";
 
 import type { Locale } from "@/types/locale";
 import type { HeaderData } from "@/types/navigation";
@@ -17,6 +19,9 @@ type HeaderProps = {
 
 export default function Header({ locale, siteName, data }: HeaderProps) {
   const [openMenu, setOpenMenu] = useState(false);
+
+  const toggleMenu = () => setOpenMenu((prev) => !prev);
+  const closeMenu = () => setOpenMenu(false);
 
   return (
     <header className="sticky top-0 z-50">
@@ -34,6 +39,7 @@ export default function Header({ locale, siteName, data }: HeaderProps) {
           type="button"
           className="relative z-50 md:hidden"
           aria-expanded={openMenu}
+          aria-controls="mobile-navigation"
           aria-label={
             openMenu
               ? locale === "de"
@@ -43,18 +49,19 @@ export default function Header({ locale, siteName, data }: HeaderProps) {
                 ? "Menü öffnen"
                 : "Open menu"
           }
-          onClick={() => setOpenMenu((prev) => !prev)}
+          onClick={toggleMenu}
         >
           {openMenu ? "✕" : "☰"}
         </button>
+
+        <div className="hidden md:flex justify-center items-center gap-4">
+          {data.showLanguageSwitcher && <LanguageSwitcher locale={locale} />}
+          {data.showThemeToggle && <ThemeToggle locale={locale} />}
+        </div>
       </div>
 
       {openMenu && (
-        <MobileNavigation
-          locale={locale}
-          data={data}
-          onClose={() => setOpenMenu(false)}
-        />
+        <MobileNavigation locale={locale} data={data} onClose={closeMenu} />
       )}
     </header>
   );

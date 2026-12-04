@@ -28,7 +28,10 @@ export default function MobileNavigation({
   const pathname = usePathname();
 
   return (
-    <nav className="fixed inset-0 z-40 md:hidden flex flex-col items-center justify-center gap-8 bg-[var(--bg)] pb-6">
+    <nav
+      id="mobile-navigation"
+      className="fixed inset-0 z-40 md:hidden flex font-light flex-col items-center justify-center gap-8 bg-[var(--bg)] pb-6"
+    >
       <ul className="flex flex-col items-center gap-6 menu-animation">
         {data.mainNavigation.map((link) => {
           const href = getNavigationLink(link.url, locale);
