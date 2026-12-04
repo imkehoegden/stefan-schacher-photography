@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-
+import Image from "next/image";
 import type { Locale } from "@/types/locale";
 
 type HeroSliderProps = {
@@ -38,11 +38,12 @@ export default function HeroSlider({ locale, slides }: HeroSliderProps) {
   return (
     <div className="relative max-w-[1600px] mx-auto aspect-16/9 overflow-hidden flex items-center justify-center">
       {slides.map((slide, index) => (
-        <img
+        <Image
           key={slide.id}
           src={`${process.env.NEXT_PUBLIC_STRAPI_URL}${slide.image.image.url}`}
           height={slide.image.image.height}
           width={slide.image.image.width}
+          loading="eager"
           alt={slide.image.altText}
           className={`w-full h-auto transition-opacity duration-1000 ${index === currentIndex ? "opacity-100" : "opacity-0 absolute top-0 left-0"}`}
         />

@@ -24,7 +24,8 @@ export default function Header({ locale, siteName, data }: HeaderProps) {
   const closeMenu = () => setOpenMenu(false);
 
   return (
-    <header className="sticky top-0 z-50">
+    <header>
+      {/* noch in header hinufügen: className="sticky top-0 z-50" */}
       <div className="flex items-center justify-between px-8 pb-8 gap-12 tracking-widest font-light">
         <div
           className="text-2xl tracking-widest font-light relative z-50"

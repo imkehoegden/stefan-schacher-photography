@@ -16,13 +16,14 @@ export default async function Home({ params }: HomeProps) {
 
   const homepage = await getHome(locale);
 
-  // console.log(homepage);
+  console.log(homepage);
 
   return (
     <>
       <HeroSlider locale={locale} slides={homepage.heroSlider.slides} />
 
-      <HomeGallery />
+      <HomeGallery locale={locale} images={homepage.homeGallery.images} />
+
       <Button href={`/${locale}/work`}>
         {locale === "de" ? "PORTFOLIO" : "WORK"}
       </Button>

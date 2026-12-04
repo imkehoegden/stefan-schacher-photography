@@ -11,6 +11,9 @@ export const getHome = async (locale: string) => {
       "heroSlider.slides.image.image",
       "heroSlider.slides.heading",
       "heroSlider.slides.button",
+      "homeGallery",
+      "homeGallery.images",
+      "homeGallery.images.image",
     ],
   });
 
