@@ -1,27 +1,5 @@
 import { fetchStrapiAPI } from "./strapiClient";
 
-export const getHome = async (locale: string) => {
-  const homepage = await fetchStrapiAPI({
-    locale,
-    route: "home",
-    populate: [
-      "heroSlider",
-      "heroSlider.slides",
-      "heroSlider.slides.image",
-      "heroSlider.slides.image.image",
-      "heroSlider.slides.heading",
-      "heroSlider.slides.button",
-      "homeGallery",
-      "homeGallery.images",
-      "homeGallery.images.image",
-    ],
-  });
-
-  // console.log(JSON.stringify(homepage, null, 2));
-
-  return homepage.data;
-};
-
 export const getGlobal = async (locale: string) => {
   const global = await fetchStrapiAPI({
     locale,
@@ -37,4 +15,27 @@ export const getGlobal = async (locale: string) => {
   });
 
   return global.data;
+};
+
+export const getHome = async (locale: string) => {
+  const homepage = await fetchStrapiAPI({
+    locale,
+    route: "home",
+    populate: [
+      "heroSlider",
+      "heroSlider.slides",
+      "heroSlider.slides.image",
+      "heroSlider.slides.image.image",
+      "heroSlider.slides.heading",
+      "heroSlider.slides.button",
+      "homeGallery",
+      "homeGallery.images",
+      "homeGallery.images.image",
+      "button",
+    ],
+  });
+
+  // console.log(JSON.stringify(homepage, null, 2));
+
+  return homepage.data;
 };

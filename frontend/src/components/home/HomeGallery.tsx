@@ -1,9 +1,6 @@
 import Image from "next/image";
 
-import { Locale } from "@/types/locale";
-
 type HomeGalleryProps = {
-  locale: Locale;
   images: {
     id: number;
     altText: string;
@@ -15,7 +12,7 @@ type HomeGalleryProps = {
   }[];
 };
 
-export default function HomeGallery({ locale, images }: HomeGalleryProps) {
+export default function HomeGallery({ images }: HomeGalleryProps) {
   return (
     <>
       <div className="columns-1 md:columns-2 lg:columns-3 gap-4 mt-4">

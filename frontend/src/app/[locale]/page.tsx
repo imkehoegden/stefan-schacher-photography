@@ -22,10 +22,10 @@ export default async function Home({ params }: HomeProps) {
     <>
       <HeroSlider locale={locale} slides={homepage.heroSlider.slides} />
 
-      <HomeGallery locale={locale} images={homepage.homeGallery.images} />
+      <HomeGallery images={homepage.homeGallery.images} />
 
-      <Button href={`/${locale}/work`}>
-        {locale === "de" ? "PORTFOLIO" : "WORK"}
+      <Button href={`/${locale}/${homepage.button.url}`}>
+        {homepage.button.label}
       </Button>
     </>
   );
