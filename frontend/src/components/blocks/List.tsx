@@ -16,9 +16,9 @@ export default function List({ content }: ListProps) {
     <div className="space-y-6">
       {content.map((list) => (
         <section key={list.id}>
-          <h2 className="text-xl font-light mb-4">{list.heading.title}</h2>
+          <h2 className="text-xl font-light mb-6">{list.heading.title}</h2>
 
-          <ul className="space-y-2">
+          <ul className="mb-4 ml-6 list-disc space-y-2">
             {list.items.map((item) => (
               <li key={item.id}>{item.text}</li>
             ))}
