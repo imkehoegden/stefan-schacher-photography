@@ -1,22 +1,21 @@
 import HeroSlider from "@/components/home/HeroSlider";
 import HomeGallery from "@/components/home/HomeGallery";
 import Button from "@/components/elements/Button";
+
 import { getHome } from "@/lib/strapi/strapiQueries";
-import { notFound } from "next/navigation";
+
+import type { Locale } from "@/types/locale";
 
 type HomeProps = {
-  params: Promise<{ locale: string }>;
+  params: Promise<{ locale: Locale }>;
 };
 
 export default async function Home({ params }: HomeProps) {
   const { locale } = await params;
-  if (locale !== "de" && locale !== "en") {
-    notFound();
-  }
 
   const homepage = await getHome(locale);
 
-  console.log(homepage);
+  // console.log(homepage);
 
   return (
     <>
