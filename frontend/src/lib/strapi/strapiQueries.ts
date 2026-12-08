@@ -36,6 +36,14 @@ const aboutPopulate = [
   "aboutContent.sidebar.heading",
 ];
 
+const workPopulate = [""];
+
+const projectsPopulate = [""]; // check whether singular or plural
+
+const contactPopulate = [""];
+
+const legalPopulate = [""];
+
 export const getGlobal = async (locale: Locale) => {
   const global = await fetchStrapiAPI({
     locale,
@@ -66,4 +74,44 @@ export const getAbout = async (locale: Locale) => {
   });
 
   return aboutPage.data;
+};
+
+export const getWork = async (locale: Locale) => {
+  const workPage = await fetchStrapiAPI({
+    locale,
+    route: "work",
+    populate: workPopulate,
+  });
+
+  return workPage.data;
+};
+
+export const getProjects = async (locale: Locale) => {
+  const projectsPages = await fetchStrapiAPI({
+    locale,
+    route: "projects",
+    populate: projectsPopulate,
+  });
+
+  return projectsPages.data;
+};
+
+export const getContactForm = async (locale: Locale) => {
+  const contactFormPage = await fetchStrapiAPI({
+    locale,
+    route: "contact",
+    populate: contactPopulate,
+  });
+
+  return contactFormPage.data;
+};
+
+export const getLegal = async (locale: Locale) => {
+  const legalPages = await fetchStrapiAPI({
+    locale,
+    route: "legal",
+    populate: legalPopulate,
+  });
+
+  return legalPages;
 };

@@ -3,10 +3,7 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 
-import {
-  getNavigationLink,
-  isNavigationLinkActive,
-} from "@/lib/strapi/navigation";
+import { getNavigationLink, isNavigationLinkActive } from "@/lib/navigation";
 
 import type { Locale } from "@/types/locale";
 import type { HeaderData } from "@/types/navigation";
