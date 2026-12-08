@@ -40,7 +40,7 @@ const workPopulate = [""];
 
 const projectsPopulate = [""]; // check whether singular or plural
 
-const contactPopulate = [""];
+const contactPopulate = ["contactForm"];
 
 const legalPopulate = [""];
 
@@ -97,13 +97,13 @@ export const getProjects = async (locale: Locale) => {
 };
 
 export const getContactForm = async (locale: Locale) => {
-  const contactFormPage = await fetchStrapiAPI({
+  const contactForm = await fetchStrapiAPI({
     locale,
     route: "contact",
     populate: contactPopulate,
   });
 
-  return contactFormPage.data;
+  return contactForm.data;
 };
 
 export const getLegal = async (locale: Locale) => {

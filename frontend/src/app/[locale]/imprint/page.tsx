@@ -15,5 +15,5 @@ type ImprintProps = {
 };
 
 export default function Imprint({ content }: ImprintProps) {
-  return <TextSection>{content}</TextSection>;
+  return <div></div>;
 }
