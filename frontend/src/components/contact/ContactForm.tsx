@@ -13,6 +13,7 @@ type ContactFormProps = {
   requiredFieldMessage: string;
   invalidEmailMessage: string;
   errorMessage: string;
+  status?: string;
 };
 
 export default function ContactForm({
@@ -27,6 +28,7 @@ export default function ContactForm({
   requiredFieldMessage,
   invalidEmailMessage,
   errorMessage,
+  status,
 }: ContactFormProps) {
   //   console.log("Name:", nameLabel);
   //   console.log("Subject:", subjectLabel);
@@ -97,6 +99,22 @@ export default function ContactForm({
           required
           className="border px-3 py-2"
         />
+
+        {status === "success" && (
+          <p className="text-green-500 mb-4">{successMessage}</p>
+        )}
+
+        {status === "validation" && (
+          <p className="text-red-500 mb-4">{requiredFieldMessage}</p>
+        )}
+
+        {status === "invalid-email" && (
+          <p className="text-red-500 mb-4">{invalidEmailMessage}</p>
+        )}
+
+        {status === "error" && (
+          <p className="text-red-500 mb-4">{errorMessage}</p>
+        )}
 
         <Button type="submit">{submitButtonLabel}</Button>
       </form>
