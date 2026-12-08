@@ -1,7 +1,7 @@
+import Button from "@/components/elements/Button";
 import { sendContactForm } from "@/lib/actions/contact";
 
 type ContactFormProps = {
-  heading: string;
   description: string | null;
   nameLabel: string;
   subjectLabel: string;
@@ -16,7 +16,6 @@ type ContactFormProps = {
 };
 
 export default function ContactForm({
-  heading,
   description,
   nameLabel,
   subjectLabel,
@@ -29,55 +28,77 @@ export default function ContactForm({
   invalidEmailMessage,
   errorMessage,
 }: ContactFormProps) {
+  //   console.log("Name:", nameLabel);
+  //   console.log("Subject:", subjectLabel);
+  //   console.log("Email:", emailLabel);
+  //   console.log("Message:", messageLabel);
   return (
     <section className="mx-auto max-w-[700px]">
-      <h2 className="mb-4 text-2xl font-light text-center">{heading}</h2>
-
       {description && <p className="mb-8 text-center">{description}</p>}
 
       <form action={sendContactForm} className="flex flex-col gap-4">
-        <label className="flex flex-col gap-1">
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor="website">Website</label> {/* Honeypot */}
+          <input
+            type="text"
+            id="website"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </div>
+
+        <label htmlFor="name" className="flex flex-col gap-1">
           {nameLabel}
-          <input
-            type="text"
-            name="name"
-            required
-            className="border px-3 py-2"
-          />
         </label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          autoComplete="name"
+          maxLength={100}
+          required
+          className="border px-3 py-2"
+        />
 
-        <label className="flex flex-col gap-1">
+        <label htmlFor="subject" className="flex flex-col gap-1">
           {subjectLabel}
-          <input
-            type="text"
-            name="subject"
-            required
-            className="border px-3 py-2"
-          />
         </label>
+        <input
+          type="text"
+          id="subject"
+          name="subject"
+          maxLength={150}
+          required
+          className="border px-3 py-2"
+        />
 
-        <label className="flex flex-col gap-1">
+        <label htmlFor="email" className="flex flex-col gap-1">
           {emailLabel}
-          <input
-            type="email"
-            name="email"
-            required
-            className="border px-3 py-2"
-          />
         </label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          autoComplete="email"
+          required
+          className="border px-3 py-2"
+        />
 
-        <label className="flex flex-col gap-1">
+        <label htmlFor="message" className="flex flex-col gap-1">
           {messageLabel}
-          <textarea
-            name="message"
-            placeholder={messagePlaceholder}
-            rows={8}
-            required
-            className="border px-3 py-2"
-          />
         </label>
+        <textarea
+          id="message"
+          name="message"
+          placeholder={messagePlaceholder}
+          maxLength={5000}
+          rows={8}
+          required
+          className="border px-3 py-2"
+        />
 
-        <button type="submit">Submit</button>
+        <Button type="submit">{submitButtonLabel}</Button>
       </form>
     </section>
   );
