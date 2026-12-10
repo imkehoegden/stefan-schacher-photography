@@ -109,9 +109,9 @@ export const getContactForm = async (locale: Locale) => {
 export const getLegal = async (locale: Locale) => {
   const legalPages = await fetchStrapiAPI({
     locale,
-    route: "legal",
+    route: "legal-pages",
     populate: legalPopulate,
   });
 
-  return legalPages;
+  return legalPages.data;
 };

@@ -1,5 +1,5 @@
 import { BlocksRenderer } from "@strapi/blocks-react-renderer";
-import BlocksRendererClient from "@/components/blocks/BlocksRendererClient";
+import RichTextBlocksRenderer from "@/components/blocks/RichTextBlocksRenderer";
 
 type TextSectionProps = {
   content: {
@@ -26,7 +26,7 @@ export default function TextSection({ content }: TextSectionProps) {
             </h3>
           )}
 
-          <BlocksRendererClient content={section.content} />
+          <RichTextBlocksRenderer content={section.content} />
         </section>
       ))}
     </div>

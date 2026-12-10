@@ -1,19 +1,41 @@
-import TextSection from "@/components/blocks/TextSection";
 import { BlocksRenderer } from "@strapi/blocks-react-renderer";
-import BlocksRendererClient from "@/components/blocks/BlocksRendererClient";
+
+import Heading from "@/components/blocks/Heading";
+import RichTextBlocksRenderer from "@/components/blocks/RichTextBlocksRenderer";
+
+import { getLegal } from "@/lib/strapi/strapiQueries";
+
+import type { Locale } from "@/types/locale";
 
 type ImprintProps = {
-  content: {
-    id: number;
-    heading: {
-      title: string;
-      subtitle: string | null;
-      level: string;
-    };
-    content: React.ComponentProps<typeof BlocksRenderer>["content"];
-  }[];
+  params: Promise<{ locale: Locale }>;
 };
 
-export default function Imprint({ content }: ImprintProps) {
-  return <div></div>;
+type LegalPage = {
+  id: number;
+  title: string;
+  slug: string;
+  content: React.ComponentProps<typeof BlocksRenderer>["content"];
+};
+
+export default async function Imprint({ params }: ImprintProps) {
+  const { locale } = await params;
+
+  const legalPages = await getLegal(locale);
+
+  console.log(legalPages);
+
+  const imprint = legalPages.find((page: LegalPage) => page.slug === "imprint");
+
+  if (!imprint) {
+    return null;
+  }
+
+  return (
+    <>
+      <Heading title={imprint.title} />
+
+      <RichTextBlocksRenderer content={imprint.content} />
+    </>
+  );
 }

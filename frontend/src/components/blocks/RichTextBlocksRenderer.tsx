@@ -5,11 +5,13 @@ import {
   type BlocksContent,
 } from "@strapi/blocks-react-renderer";
 
-type Props = {
+type BlocksRendererClientProps = {
   content: BlocksContent;
 };
 
-export default function BlocksRendererClient({ content }: Props) {
+export default function RichTextBlocksRenderer({
+  content,
+}: BlocksRendererClientProps) {
   return (
     <BlocksRenderer
       content={content}
