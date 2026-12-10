@@ -16,8 +16,6 @@ export default async function About({ params }: AboutProps) {
 
   const aboutPage = await getAbout(locale);
 
-  // console.log(aboutPage);
-
   return (
     <>
       <Heading title={aboutPage.title} />
