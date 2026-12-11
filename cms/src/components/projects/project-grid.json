@@ -15,22 +15,6 @@
       "component": "projects.project-card",
       "repeatable": true,
       "required": true
-    },
-    "columns": {
-      "type": "enumeration",
-      "enum": [
-        "columns-2",
-        "columns-3",
-        "columns-4"
-      ]
-    },
-    "gap": {
-      "type": "enumeration",
-      "enum": [
-        "small",
-        "medium ",
-        "large"
-      ]
     }
   },
   "config": {}

@@ -44,9 +44,6 @@ export interface BlocksTextSection extends Struct.ComponentSchema {
     displayName: 'TextSection';
   };
   attributes: {
-    alignment: Schema.Attribute.Enumeration<
-      ['left', 'center', 'right', 'justify']
-    >;
     content: Schema.Attribute.Blocks & Schema.Attribute.Required;
     heading: Schema.Attribute.Component<'elements.heading', false>;
   };
@@ -91,11 +88,6 @@ export interface ElementsHeading extends Struct.ComponentSchema {
     displayName: 'Heading';
   };
   attributes: {
-    alignment: Schema.Attribute.Enumeration<['left', 'center', 'right']>;
-    level: Schema.Attribute.Enumeration<['h1', 'h2', 'h3', 'h4']> &
-      Schema.Attribute.Required;
-    size: Schema.Attribute.Enumeration<['small', 'medium', 'large']>;
-    subtitle: Schema.Attribute.String;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
@@ -107,10 +99,8 @@ export interface ElementsImage extends Struct.ComponentSchema {
   };
   attributes: {
     altText: Schema.Attribute.String & Schema.Attribute.Required;
-    caption: Schema.Attribute.String;
     image: Schema.Attribute.Media<'images' | 'videos'> &
       Schema.Attribute.Required;
-    imagePosition: Schema.Attribute.Enumeration<['left', 'center', 'right']>;
   };
 }
 
@@ -236,14 +226,9 @@ export interface ProjectsProjectGallery extends Struct.ComponentSchema {
     displayName: 'ProjectGallery';
   };
   attributes: {
-    columns: Schema.Attribute.Enumeration<
-      ['columns-2', 'columns-3', 'columns-4']
-    >;
-    gap: Schema.Attribute.Enumeration<['small', 'medium', 'large']>;
     heading: Schema.Attribute.Component<'elements.heading', false>;
     images: Schema.Attribute.Component<'elements.image', true> &
       Schema.Attribute.Required;
-    layout: Schema.Attribute.Enumeration<['grid', 'masonry']>;
   };
 }
 
@@ -253,10 +238,6 @@ export interface ProjectsProjectGrid extends Struct.ComponentSchema {
     displayName: 'ProjectGrid';
   };
   attributes: {
-    columns: Schema.Attribute.Enumeration<
-      ['columns-2', 'columns-3', 'columns-4']
-    >;
-    gap: Schema.Attribute.Enumeration<['small', 'medium ', 'large']>;
     heading: Schema.Attribute.Component<'elements.heading', false>;
     projects: Schema.Attribute.Component<'projects.project-card', true> &
       Schema.Attribute.Required;

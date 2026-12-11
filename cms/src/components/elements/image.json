@@ -17,17 +17,6 @@
     "altText": {
       "type": "string",
       "required": true
-    },
-    "caption": {
-      "type": "string"
-    },
-    "imagePosition": {
-      "type": "enumeration",
-      "enum": [
-        "left",
-        "center",
-        "right"
-      ]
     }
   },
   "config": {}

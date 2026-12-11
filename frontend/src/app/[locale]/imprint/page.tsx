@@ -17,9 +17,7 @@ export default async function Imprint({ params }: ImprintProps) {
 
   const imprint = legalPages.find((page: LegalPage) => page.slug === "imprint");
 
-  if (!imprint) {
-    return null;
-  }
+  if (!imprint) return null;
 
   return (
     <>
