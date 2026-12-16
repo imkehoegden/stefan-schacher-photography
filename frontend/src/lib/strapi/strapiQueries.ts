@@ -36,7 +36,13 @@ const aboutPopulate = [
   "aboutContent.sidebar.heading",
 ];
 
-const workPopulate = [""];
+const workPopulate = [
+  "projectGrid",
+  "projectGrid.heading",
+  "projectGrid.projects",
+  "button",
+  "SEO",
+];
 
 const projectsPopulate = [""]; // check whether singular or plural
 
