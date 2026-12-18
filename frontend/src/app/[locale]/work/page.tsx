@@ -17,7 +17,7 @@ export default async function Work({ params }: WorkProps) {
 
   console.log(workPage);
 
-  console.log(locale);
+  // console.log(locale);
 
   if (!workPage) return null;
 
@@ -25,14 +25,21 @@ export default async function Work({ params }: WorkProps) {
     <>
       <Heading title={workPage.title} />
 
-      {workPage.intro && <h2>{workPage.intro}</h2>}
+      {workPage.intro && (
+        <div className="max-w-3xl mx-auto px-6 mb-16 text-center">
+          <p className="text-base md:text-lg lg:text-xl font-light leading-relaxed text-neutral-600 uppercase">
+            {workPage.intro}
+          </p>
+        </div>
+      )}
 
       <ProjectGrid projects={workPage.projectGrid.projects} />
 
       <button>
-        {workPage.projectGrid.loadMoreLabel || String(locale) === "en"
-          ? "Show more projects"
-          : "Weitere Projekte anzeigen"}
+        {workPage.projectGrid.loadMoreLabel ||
+          (String(locale) === "en"
+            ? "Show more projects"
+            : "Weitere Projekte anzeigen")}
       </button>
     </>
   );
