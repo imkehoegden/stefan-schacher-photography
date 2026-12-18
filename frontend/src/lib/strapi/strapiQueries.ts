@@ -38,9 +38,10 @@ const aboutPopulate = [
 
 const workPopulate = [
   "projectGrid",
-  "projectGrid.heading",
   "projectGrid.projects",
-  "button",
+  "projectGrid.projects.project",
+  "projectGrid.projects.project.coverImage",
+  "projectGrid.projects.project.coverImage.image",
   "SEO",
 ];
 

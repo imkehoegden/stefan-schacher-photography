@@ -214,9 +214,6 @@ export interface ProjectsProjectCard extends Struct.ComponentSchema {
   attributes: {
     project: Schema.Attribute.Relation<'oneToOne', 'api::project.project'> &
       Schema.Attribute.Required;
-    showCategory: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
-    showDate: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
-    showSubtitle: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
   };
 }
 
@@ -238,7 +235,13 @@ export interface ProjectsProjectGrid extends Struct.ComponentSchema {
     displayName: 'ProjectGrid';
   };
   attributes: {
-    heading: Schema.Attribute.Component<'elements.heading', false>;
+    initialLimit: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<9>;
+    loadMore: Schema.Attribute.Boolean &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<true>;
+    loadMoreLabel: Schema.Attribute.String;
     projects: Schema.Attribute.Component<'projects.project-card', true> &
       Schema.Attribute.Required;
   };

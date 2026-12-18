@@ -5,16 +5,24 @@
   },
   "options": {},
   "attributes": {
-    "heading": {
-      "type": "component",
-      "component": "elements.heading",
-      "repeatable": false
-    },
     "projects": {
       "type": "component",
       "component": "projects.project-card",
       "repeatable": true,
       "required": true
+    },
+    "initialLimit": {
+      "type": "integer",
+      "required": true,
+      "default": 9
+    },
+    "loadMoreLabel": {
+      "type": "string"
+    },
+    "loadMore": {
+      "type": "boolean",
+      "required": true,
+      "default": true
     }
   },
   "config": {}

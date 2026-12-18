@@ -1,4 +1,3 @@
-import Button from "@/components/elements/Button";
 import Heading from "@/components/blocks/Heading";
 import ProjectGrid from "@/components/projects/ProjectGrid";
 
@@ -17,15 +16,23 @@ export default async function Work({ params }: WorkProps) {
 
   console.log(workPage);
 
+  console.log(locale);
+
   if (!workPage) return null;
 
   return (
     <>
       <Heading title={workPage.title} />
 
-      <ProjectGrid />
+      {workPage.intro && <h2>{workPage.intro}</h2>}
 
-      {/* <Button children={workPage.Button} /> */}
+      <ProjectGrid projects={workPage.projectGrid.projects} />
+
+      <button>
+        {workPage.projectGrid.loadMoreLabel || String(locale) === "en"
+          ? "Show more projects"
+          : "Weitere Projekte anzeigen"}
+      </button>
     </>
   );
 }

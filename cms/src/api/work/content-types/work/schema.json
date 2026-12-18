@@ -40,14 +40,6 @@
         }
       }
     },
-    "emptyStateMessage": {
-      "type": "text",
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      }
-    },
     "projectGrid": {
       "type": "component",
       "pluginOptions": {

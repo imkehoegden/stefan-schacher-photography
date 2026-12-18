@@ -49,11 +49,11 @@
       "repeatable": false,
       "required": true
     },
-    "projectDate": {
-      "type": "date",
+    "year": {
+      "type": "integer",
       "pluginOptions": {
         "i18n": {
-          "localized": false
+          "localized": true
         }
       }
     },
