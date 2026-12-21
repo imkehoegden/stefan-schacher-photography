@@ -1,5 +1,10 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import Button from "@/components/elements/Button";
+import type { Locale } from "@/types/locale";
 
 type Project = {
   id: number;
@@ -22,13 +27,35 @@ type Project = {
 
 type ProjectGridProps = {
   projects: Project[];
+  initialLimit: number;
+  loadMore: boolean;
+  loadMoreLabel?: string;
+  locale: Locale;
 };
 
-export default function ProjectGrid({ projects }: ProjectGridProps) {
+export default function ProjectGrid({
+  projects,
+  initialLimit,
+  loadMore,
+  loadMoreLabel,
+  locale,
+}: ProjectGridProps) {
+  const [visibleNumber, setVisibleNumber] = useState(Number(initialLimit) || 9);
+
+  const showMore = visibleNumber < projects.length;
+
+  const visibleProjects = projects.slice(0, visibleNumber);
+
+  const handleWorkClick = () => {
+    setVisibleNumber((prev) => prev + initialLimit);
+  };
+
+  // console.log("initialLimit", initialLimit);
+
   return (
     <>
       <div className="flex flex-wrap justify-center gap-4">
-        {projects.map((project) => (
+        {visibleProjects.map((project) => (
           <Link
             key={project.id}
             href={project.project.slug}
@@ -41,6 +68,7 @@ export default function ProjectGrid({ projects }: ProjectGridProps) {
                 height={project.project.coverImage.image.height}
                 alt={project.project.coverImage.altText}
                 className="w-full h-full object-cover"
+                loading="eager"
               />
               <div className="absolute inset-0 bg-black/30 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity flex items-center justify-center">
                 <div className="flex flex-col items-center justify-center gap-3 px-4">
@@ -58,6 +86,14 @@ export default function ProjectGrid({ projects }: ProjectGridProps) {
           </Link>
         ))}
       </div>
+      {loadMore && showMore && (
+        <Button onClick={handleWorkClick}>
+          {loadMoreLabel ||
+            (locale === "en"
+              ? "Show more projects"
+              : "Weitere Projekte anzeigen")}
+        </Button>
+      )}
     </>
   );
 }

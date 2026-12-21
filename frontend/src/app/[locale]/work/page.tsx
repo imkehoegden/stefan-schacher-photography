@@ -1,4 +1,3 @@
-import Button from "@/components/elements/Button";
 import Heading from "@/components/blocks/Heading";
 import ProjectGrid from "@/components/projects/ProjectGrid";
 
@@ -33,14 +32,20 @@ export default async function Work({ params }: WorkProps) {
         </div>
       )}
 
-      <ProjectGrid projects={workPage.projectGrid.projects} />
+      <ProjectGrid
+        projects={workPage.projectGrid.projects}
+        initialLimit={workPage.projectGrid.initialLimit}
+        loadMore={workPage.projectGrid.loadMore}
+        loadMoreLabel={workPage.projectGrid.loadMoreLabel}
+        locale={locale}
+      />
 
-      <button>
+      {/* <button>
         {workPage.projectGrid.loadMoreLabel ||
           (String(locale) === "en"
             ? "Show more projects"
             : "Weitere Projekte anzeigen")}
-      </button>
+      </button> */}
     </>
   );
 }
