@@ -61,7 +61,7 @@
       "type": "enumeration",
       "pluginOptions": {
         "i18n": {
-          "localized": false
+          "localized": true
         }
       },
       "enum": [
@@ -71,7 +71,12 @@
         "Landscape",
         "Portrait",
         "Product",
-        "Wedding"
+        "Wedding",
+        "Kunst",
+        "Dokumentation",
+        "Landschaft",
+        "Produkt",
+        "Hochzeit"
       ]
     },
     "location": {

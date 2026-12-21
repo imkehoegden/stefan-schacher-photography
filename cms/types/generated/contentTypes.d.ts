@@ -794,11 +794,16 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
         'Portrait',
         'Product',
         'Wedding',
+        'Kunst',
+        'Dokumentation',
+        'Landschaft',
+        'Produkt',
+        'Hochzeit',
       ]
     > &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
-          localized: false;
+          localized: true;
         };
       }>;
     client: Schema.Attribute.String &
