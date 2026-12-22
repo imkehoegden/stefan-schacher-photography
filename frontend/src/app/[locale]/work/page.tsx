@@ -39,13 +39,6 @@ export default async function Work({ params }: WorkProps) {
         loadMoreLabel={workPage.projectGrid.loadMoreLabel}
         locale={locale}
       />
-
-      {/* <button>
-        {workPage.projectGrid.loadMoreLabel ||
-          (String(locale) === "en"
-            ? "Show more projects"
-            : "Weitere Projekte anzeigen")}
-      </button> */}
     </>
   );
 }

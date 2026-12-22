@@ -50,8 +50,6 @@ export default function ProjectGrid({
     setVisibleNumber((prev) => prev + initialLimit);
   };
 
-  // console.log("initialLimit", initialLimit);
-
   return (
     <>
       <div className="flex flex-wrap justify-center gap-4">
