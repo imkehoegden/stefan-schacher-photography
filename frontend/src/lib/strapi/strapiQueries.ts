@@ -43,9 +43,19 @@ const workPopulate = [
   "projectGrid.projects.project.coverImage",
   "projectGrid.projects.project.coverImage.image",
   "SEO",
+  "SEO.shareImage",
 ];
 
-const projectsPopulate = [""]; // check whether singular or plural
+const projectsPopulate = [
+  "coverImage",
+  "coverImage.image",
+  "content",
+  "content.image",
+  "content.image.image",
+  "content.heading",
+  "SEO",
+  "SEO.shareImage",
+];
 
 const contactPopulate = ["contactForm"];
 
@@ -99,6 +109,8 @@ export const getProjects = async (locale: Locale) => {
     route: "projects",
     populate: projectsPopulate,
   });
+
+  // console.log(JSON.stringify(projectsPages, null, 2));
 
   return projectsPages.data;
 };

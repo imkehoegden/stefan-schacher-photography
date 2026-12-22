@@ -58,7 +58,7 @@ export default function ProjectGrid({
         {visibleProjects.map((project) => (
           <Link
             key={project.id}
-            href={project.project.slug}
+            href={`/${locale}/work/${project.project.slug}`}
             className="w-full sm:w-80 md:w-120 lg:w-190 group"
           >
             <div className="relative aspect-16/9 bg-gray-200 cursor-pointer flex items-center justify-center overflow-hidden">
